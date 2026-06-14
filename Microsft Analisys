@@ -1,0 +1,153 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+
+class MicrosoftEarningsEngine:
+    def __init__(self):
+        """Initialize the data matrix structures using official Q3 2026 filings."""
+        # 1. Macro Consolidated Financial Performance Panel (In Billions USD except EPS)
+        self.consolidated_raw = {
+            "Metric": ["Revenue", "Operating Income", "Net Income", "Diluted EPS"],
+            "Q3_2025_Actual": [70.10, 32.00, 25.82, 3.46],
+            "Q3_2026_Consensus": [81.39, 37.10, 30.10, 4.06],
+            "Q3_2026_Actual": [82.89, 38.40, 31.78, 4.27]
+        }
+        self.df_consolidated = pd.DataFrame(self.consolidated_raw)
+        
+        # 2. Segment Revenue Analysis Panel (In Billions USD)
+        self.segments_raw = {
+            "Segment_Name": ["Productivity & Business", "Intelligent Cloud", "More Personal Computing"],
+            "Q3_2026_Revenue": [35.00, 34.70, 13.20],
+            "YoY_Growth_Pct": [17.0, 30.0, -1.0],
+            "Core_Driver": ["M365 Commercial (+19%)", "Azure Services (+40%)", "Hardware & Gaming Drops"]
+        }
+        self.df_segments = pd.DataFrame(self.segments_raw)
+        
+        # 3. Micro Cloud Sub-Silo Matrix
+        self.cloud_revenue_billions = 54.50
+        self.cloud_yoy_growth = 29.0
+        self.ai_arr_billions = 37.0
+        self.ai_arr_growth = 123.0
+
+    def compute_advanced_financial_metrics(self):
+        """Execute automated margin expansions and Wall Street alpha calculations."""
+        print("🔧 Running analytical computation tracks...")
+        
+        # Calculate real-time profit margins
+        rev_26 = self.df_consolidated.loc[self.df_consolidated["Metric"] == "Revenue", "Q3_2026_Actual"].values[0]
+        op_26 = self.df_consolidated.loc[self.df_consolidated["Metric"] == "Operating Income", "Q3_2026_Actual"].values[0]
+        net_26 = self.df_consolidated.loc[self.df_consolidated["Metric"] == "Net Income", "Q3_2026_Actual"].values[0]
+        
+        self.operating_margin_2026 = (op_26 / rev_26) * 100
+        self.net_margin_2026 = (net_26 / rev_26) * 100
+        
+        # Vectorized calculations for YoY Growth and Beat Margins across rows
+        self.df_consolidated["YoY_Growth_Pct"] = (
+            (self.df_consolidated["Q3_2026_Actual"] - self.df_consolidated["Q3_2025_Actual"]) 
+            / self.df_consolidated["Q3_2025_Actual"] * 100
+        )
+        
+        self.df_consolidated["Street_Beat_Pct"] = (
+            (self.df_consolidated["Q3_2026_Actual"] - self.df_consolidated["Q3_2026_Consensus"]) 
+            / self.df_consolidated["Q3_2026_Consensus"] * 100
+        )
+
+    def print_terminal_earnings_breakdown(self):
+        """Outputs a cleanly formatted financial text matrix to the console."""
+        print("=" * 85)
+        print("      📊 MICROSOFT CORPORATION (MSFT) DETAILED QUARTERLY EARNINGS ANALYSIS")
+        print("=" * 85)
+        
+        print("\n--- CONSOLIDATED CORE FINANCIALS ---")
+        columns_to_show = ["Metric", "Q3_2025_Actual", "Q3_2026_Consensus", "Q3_2026_Actual", "YoY_Growth_Pct", "Street_Beat_Pct"]
+        print(self.df_consolidated[columns_to_show].to_string(index=False, formatters={
+            'Q3_2025_Actual': '{:,.2f}'.format,
+            'Q3_2026_Consensus': '{:,.2f}'.format,
+            'Q3_2026_Actual': '{:,.2f}'.format,
+            'YoY_Growth_Pct': '{:,.1f}%'.format,
+            'Street_Beat_Pct': '{:,.1f}%'.format
+        }))
+        
+        print("\n--- CORPORATE MARGIN STRUCTURAL INDEX ---")
+        print(f"✔️ Operating Efficiency Margin: {self.operating_margin_2026:.2f}%")
+        print(f"✔️ Net Income Conversion Margin: {self.net_margin_2026:.2f}%")
+        
+        print("\n--- DIVISIONAL REVENUE SEGMENTATION BREAKDOWN ---")
+        print(self.df_segments.to_string(index=False, formatters={
+            'Q3_2026_Revenue': '${:,.2f}B'.format,
+            'YoY_Growth_Pct': '{:+.1f}%'.format
+        }))
+        
+        print("\n--- SYSTEM HIGHLIGHT FINDINGS & STRATEGIC AI METRICS ---")
+        print(f"💡 Total Microsoft Cloud Engine Revenue scaled to ${self.cloud_revenue_billions}B (+{self.cloud_yoy_growth}% YoY).")
+        print(f"💡 AI Forward Annualized Run Rate (ARR) surged to ${self.ai_arr_billions}B, up a staggering {self.ai_arr_growth}% YoY.")
+        print("=" * 85)
+
+    def generate_visualization_dashboard(self):
+        """Constructs an multi-axis canvas dashboard highlighting performance vectors."""
+        sns.set_theme(style="darkgrid")
+        
+        # Instantiate 2x2 Subplot Matrix
+        fig, axes = plt.subplots(2, 2, figsize=(15, 10))
+        
+        # Plot 1: Actual Revenue vs Wall Street Consensus Baseline
+        metrics_filtered = self.df_consolidated[self.df_consolidated["Metric"].isin(["Revenue", "Operating Income"])]
+        x = np.arange(len(metrics_filtered["Metric"]))
+        width = 0.35
+        
+        axes[0, 0].bar(x - width/2, metrics_filtered["Q3_2026_Consensus"], width, label='Street Forecast', color='#a1c9f4')
+        axes[0, 0].bar(x + width/2, metrics_filtered["Q3_2026_Actual"], width, label='MSFT Performance', color='#1f77b4')
+        axes[0, 0].set_title("Consolidated Financial Performance vs Expectations ($ Billions)", fontsize=11, fontweight="bold")
+        axes[0, 0].set_xticks(x)
+        axes[0, 0].set_xticklabels(metrics_filtered["Metric"])
+        axes[0, 0].legend()
+        for c in axes[0, 0].containers: axes[0, 0].bar_label(c, fmt='$%.1fB', padding=3)
+
+        # Plot 2: Divisional Revenue Breakdown Share
+        axes[0, 1].pie(
+            self.df_segments["Q3_2026_Revenue"], 
+            labels=self.df_segments["Segment_Name"], 
+            autopct='%1.1f%%',
+            startangle=140,
+            colors=['#ff9999','#66b3ff','#99ff99']
+        )
+        axes[0, 1].set_title("Divisional Group Share of Total Corporate Revenue", fontsize=11, fontweight="bold")
+
+        # Plot 3: Segments YoY Revenue Scaling Engine
+        sns.barplot(
+            ax=axes[1, 0],
+            x="YoY_Growth_Pct",
+            y="Segment_Name",
+            data=self.df_segments,
+            hue="Segment_Name",
+            palette="viridis",
+            legend=False
+        )
+        axes[1, 0].set_title("Year-over-Year (YoY) Directional Growth per Segment", fontsize=11, fontweight="bold")
+        axes[1, 0].set_xlabel("Growth Vector (%)")
+        axes[1, 0].set_ylabel("")
+        for container in axes[1, 0].containers: axes[1, 0].bar_label(container, fmt='%.1f%%', padding=3)
+
+        # Plot 4: Cloud Infrastructure & Artificial Intelligence Growth Engines
+        cloud_metrics = ["Total Cloud Revenue", "AI System ARR"]
+        cloud_growth_values = [self.cloud_yoy_growth, self.ai_arr_growth]
+        
+        sns.barplot(ax=axes[1, 1], x=cloud_metrics, y=cloud_growth_values, hue=cloud_metrics, palette="flare", legend=False)
+        axes[1, 1].set_title("Hyper-Scale Segments: Cloud vs AI Growth Accelerators", fontsize=11, fontweight="bold")
+        axes[1, 1].set_ylabel("YoY Expansion Scaling Rate (%)")
+        for container in axes[1, 1].containers: axes[1, 1].bar_label(container, fmt='%.1f%%', padding=3)
+
+        # Main Title Formatting
+        plt.suptitle("Microsoft Corporation (MSFT) Q3 2026 Advanced Performance Canvas", fontsize=15, fontweight="bold", y=0.98)
+        plt.tight_layout()
+        plt.show()
+
+# --- SYSTEM EXECUTION ENTRY ---
+if __name__ == "__main__":
+    # Fire up analysis automation tracking system
+    engine = MicrosoftEarningsEngine()
+    engine.compute_advanced_financial_metrics()
+    engine.print_terminal_earnings_breakdown()
+    engine.generate_visualization_dashboard()
+
